@@ -1,5 +1,30 @@
-# Vue 3 + Vite
+# 高校固定资产信息管理系统（前端）
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+高校固定资产信息管理系统前端，包含工作台、资产台账、入库、借用、归还、调拨、维修、盘点和处置页面。
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+后端仓库：https://github.com/manjibern-coder/university-assets
+
+## 技术栈
+
+- Vue 3 + Vite
+- Element Plus
+- ECharts
+- axios
+- vue-router
+
+## 快速开始
+
+先按后端仓库说明启动后端（监听 `http://localhost:8080`），再启动前端：
+
+```bash
+npm install
+npm run dev -- --host 127.0.0.1
+```
+
+浏览器打开 `http://127.0.0.1:5173`，用后端初始化数据里的演示账号登录。
+
+前端通过 Vite 代理把 `/api` 请求转发到 `http://localhost:8080`，后端没启动时登录和列表都会失败。
+
+## 说明
+
+本项目为本科毕业设计作品，持续完善中。
