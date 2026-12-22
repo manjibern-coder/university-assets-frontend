@@ -76,7 +76,7 @@
         <el-descriptions-item label="原值">{{ detail.originalValue }}</el-descriptions-item>
         <el-descriptions-item label="状态"><StatusTag :status="detail.status" /></el-descriptions-item>
       </el-descriptions>
-      <h4 style="margin:16px 0 8px">流转记录</h4><el-timeline><el-timeline-item v-for="log in flowLogs" :key="log.id" :timestamp="log.operate_time">{{ log.biz_type }} {{ log.before_status }} → {{ log.after_status }} {{ log.remark }}</el-timeline-item></el-timeline><p v-if="!flowLogs.length" style="color:#909399">暂无流水</p>
+      <div v-if="qrUrl" style="text-align:center;margin:16px 0"><img :src="qrUrl" width="180" /><p>{{ detail?.assetCode }}</p></div><h4 style="margin:16px 0 8px">流转记录</h4><el-timeline><el-timeline-item v-for="log in flowLogs" :key="log.id" :timestamp="log.operate_time">{{ log.biz_type }} {{ log.before_status }} → {{ log.after_status }} {{ log.remark }}</el-timeline-item></el-timeline><p v-if="!flowLogs.length" style="color:#909399">暂无流水</p>
     </el-drawer>
   </div>
 </template>
@@ -86,6 +86,7 @@ import { reactive, ref, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import request from '../api/request'
 import StatusTag from '../components/StatusTag.vue'
+import QRCode from 'qrcode'
 
 const statusMap = { 0: '待入库', 1: '闲置', 2: '在用', 3: '调拨中', 4: '维修中', 5: '待处置', 6: '已处置' }
 const query = reactive({ page: 1, size: 10, assetName: '', status: null })
@@ -99,6 +100,7 @@ const form = reactive({})
 const departments = ref([])
 const categories = ref([])
 const flowLogs = ref([])
+const qrUrl = ref('')
 const deptName = id => departments.value.find(d => d.id === id)?.deptName || id
 const categoryName = id => categories.value.find(c => c.id === id)?.categoryName || id
 
@@ -149,6 +151,7 @@ async function save() {
 async function openDetail(row) {
   detail.value = await request.get(`/assets/${row.id}`)
   flowLogs.value = await request.get(`/assets/${row.id}/flow-logs`)
+  qrUrl.value = await QRCode.toDataURL(`${location.origin}/asset/${detail.value.assetCode}`)
   drawerVisible.value = true
 }
 

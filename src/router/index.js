@@ -8,6 +8,7 @@ const routes = [
     component: () => import('../views/Login.vue'),
     meta: { title: '登录', public: true },
   },
+  { path: '/asset/:code', name: 'AssetPublic', component: () => import('../views/AssetPublic.vue'), meta: { title: '资产详情', public: true } },
   {
     path: '/',
     component: MainLayout,
