@@ -28,3 +28,11 @@ npm run dev -- --host 127.0.0.1
 ## 说明
 
 本项目为本科毕业设计作品，持续完善中。
+## 公网访问（Cloudflare Tunnel）
+
+打包预览版更快：
+
+npm run build
+npm run preview -- --port 5173 --host 127.0.0.1
+
+vite.config.js 的 server 和 preview 都加 allowedHosts: true 和 /api、/public 代理到 localhost:8080，隧道服务填 http://localhost:5173。
